@@ -394,7 +394,7 @@ button.lang:hover{border-color:var(--teal)}
   <div class="section-head"><div><h2 data-i18n="storiesH">Feel-good stories in this edition</h2><p data-i18n="storiesSub">Gathered from trusted reports around the world — tap any story to read it in full. Every story carries its date: the best stay for one to two weeks, then make way for fresh ones.</p></div><button class="btn btn-teal" id="shuffleBtn" type="button" data-i18n="shuffle">↻ Shuffle the order</button></div>
   <p class="tr-note" id="trNote" role="status"></p>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="emptyState"><h3 style="font-family:Lora,serif;margin-top:0">No stories match that search</h3><p>Try a different word, or clear the filters to see everything again.</p><button class="btn btn-primary" id="clearBtn" type="button" data-i18n="showAll">Show all stories</button></div>
+  <div class="empty" id="emptyState"><h3 style="font-family:Lora,serif;margin-top:0">No stories match that search</h3><p id="emptyText">Try a different word, or clear the filters to see everything again.</p><button class="btn btn-primary" id="clearBtn" type="button" data-i18n="showAll">Show all stories</button></div>
 
   <section class="usa-panel" id="usaSection" aria-label="Good news across the USA, state by state">
     <h2 data-i18n="usaH">🇺🇸 Good news across the USA — state by state</h2>
@@ -449,7 +449,7 @@ button.lang:hover{border-color:var(--teal)}
 
   <section class="form-panel" id="profile" aria-label="Your place — your Good News Matters profile">
     <h2 data-i18n="profileH">🏡 Your place — make the good news local</h2>
-    <p>Tell us where you live and what makes you smile, and Good News Matters shapes itself around you: stories and Community Wall events from your area come first, in the kinds of stories you love most. Set it up once and it's here whenever you come back — and if you sign in above, it follows you across devices too.</p>
+    <p>Tell us where you live and what makes you smile. Everyone sees every story from every country by default — your place is never used to hide stories, only to bring the ones near you into your “For you” highlights. If you'd rather narrow the feed down, pick the countries you want to see in the picker below and only those will show, until you change it back. Set it up once and it's here whenever you come back — and if you sign in above, it follows you across devices too.</p>
     <form id="profileForm">
       <div class="form-grid">
         <div class="field"><label for="pfCountry" data-i18n="pfCountry">Your country</label><select id="pfCountry"><option value="">Choose your country…</option></select></div>
@@ -458,10 +458,15 @@ button.lang:hover{border-color:var(--teal)}
         <div class="field"><label for="pfCity" data-i18n="pfCity">City / town</label><input type="text" id="pfCity" autocomplete="address-level2" placeholder="e.g. Worthing, Galway, Austin"></div>
         <div class="field"><label for="pfPostcode" data-i18n="pfPostcode">Postcode / ZIP</label><input type="text" id="pfPostcode" autocomplete="postal-code" placeholder="e.g. BN11 1AA or 73301"></div>
       </div>
+      <div class="field" style="margin-top:16px"><span style="font-weight:700;font-size:.9rem" id="pfCountriesLabel">Countries you'd like to see stories from</span>
+        <p style="color:var(--muted);font-size:.9rem;margin:6px 0 0">By default you see stories from <b>all countries</b> — nothing is hidden. Tap one or more countries to see only those in the story feed, and tap “All countries” at any time to go back to seeing everything. The numbers are the stories in this edition from each country.</p>
+        <div class="pref-pills" id="pfCountries" role="group" aria-labelledby="pfCountriesLabel" style="margin-top:8px"></div>
+        <p style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn btn-ghost" type="button" id="pfCountriesAll">🌍 All countries — show everything</button><span id="pfCountriesNote" role="status" style="color:var(--muted);font-size:.9rem">You're seeing stories from every country.</span></p>
+      </div>
       <div class="field" style="margin-top:16px"><span style="font-weight:700;font-size:.9rem" id="pfCatsLabel" data-i18n="pfKinds">Kinds of stories you'd like more of</span><div class="pref-pills" id="pfCats" role="group" aria-labelledby="pfCatsLabel" style="margin-top:6px"></div></div>
       <div class="field" style="margin-top:16px"><span style="font-weight:700;font-size:.9rem">How would you like to hear about new stories?</span>
         <div class="notify-opts" role="radiogroup" aria-label="How would you like to hear about new stories" style="margin-top:6px">
-          <label class="notify-opt"><input type="radio" name="pfNotify" value="visit" checked><span class="nt"><b>Just here, when I visit</b><span>Your place and your kinds of stories come first every time you open the site — nothing is sent to you.</span></span></label>
+          <label class="notify-opt"><input type="radio" name="pfNotify" value="visit" checked><span class="nt"><b>Just here, when I visit</b><span>Your “For you” highlights lead with stories near your place and in your favourite kinds every time you open the site — nothing is sent to you.</span></span></label>
           <label class="notify-opt"><input type="radio" name="pfNotify" value="daily"><span class="nt"><b>A daily good-news email</b><span>One story in your inbox every morning. Email starts when the mailing list launches — <a href="#signup">register your interest below</a> and the choices you make here are added to your message.</span></span></label>
           <label class="notify-opt"><input type="radio" name="pfNotify" value="weekly"><span class="nt"><b>A weekly roundup email</b><span>The week's best stories in one Sunday email — same launch note as the daily email above.</span></span></label>
         </div>
@@ -469,7 +474,7 @@ button.lang:hover{border-color:var(--teal)}
       <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit" data-i18n="pfSave">Save my profile</button><button class="btn btn-ghost" type="button" id="pfClear" data-i18n="pfClear">Clear my profile</button></p>
       <p class="form-status" id="profileStatus" role="status"></p>
     </form>
-    <p class="form-note">Saved in your browser on this device — and, if you're signed in above, also saved to your account so it follows you to any device. We match stories by your town, county, state and country; your postcode is kept in your profile so your place reads the way you'd write it.</p>
+    <p class="form-note">Saved in your browser on this device — and, if you're signed in above, also saved to your account so it follows you to any device. We match your “For you” highlights by your town, county, state and country; your postcode is kept in your profile so your place reads the way you'd write it. Your country choices above are the only thing that ever narrows the story feed — and only when you pick them yourself.</p>
     <div class="fav-box" id="favStories" aria-label="Your favourite stories">
       <h3 data-i18n="favH">❤️ Fav stories</h3>
       <p data-i18n="favIntro">Tap the heart on any story to save it here. Your favourites are kept on this device — and, if you are signed in, saved to your account so they follow you to any device.</p>
@@ -1381,12 +1386,13 @@ function filtered(){
    var okState=state.usState==="all"||storyState(s)===state.usState;
    var ce=trEntry(state.lang,s.id); var hay=(s.title+" "+s.excerpt+" "+s.place+" "+s.country+" "+(storyState(s)||"")+" "+catLabel(s.cat)+(ce?(" "+(ce.t||"")+" "+(ce.e||"")):"")).toLowerCase();
    var okQ=!state.q||hay.indexOf(state.q.toLowerCase())>-1;
-   return okCat&&okReg&&okState&&okQ;
+   var csel=(typeof countrySelection==="function")?countrySelection():null;
+   var okCtry=!csel||csel.indexOf(s.country)>-1;
+   return okCat&&okReg&&okState&&okQ&&okCtry;
  });
  if(state.sort==="az") list=list.slice().sort(function(a,b){return a.title.localeCompare(b.title)});
  if(state.sort==="place") list=list.slice().sort(function(a,b){return a.place.localeCompare(b.place)});
  if(state.sort==="new") list=list.slice().sort(function(a,b){return b.d.localeCompare(a.d)});
- if(state.sort==="featured"&&profileActive()) list=list.slice().sort(function(a,b){return storyScore(b)-storyScore(a)});
  return list;
 }
 function renderNav(){
@@ -1424,7 +1430,9 @@ function renderGrid(list){
    grid.appendChild(card);
  });
  document.getElementById("emptyState").className="empty"+(list.length===0?" show":"");
- document.getElementById("resultCount").textContent=list.length===0?"":("Showing "+list.length+" of "+liveStories().length+" live stories"+(state.cat!=="all"?" in "+catLabel(state.cat):"")+(state.region!=="all"?" · "+state.region:" · from all around the world")+(state.usState!=="all"?" · "+state.usState:"")+(profileActive()?" · 📍 your place first":""));
+ var csel=(typeof countrySelection==="function")?countrySelection():null;
+ document.getElementById("resultCount").textContent=list.length===0?"":("Showing "+list.length+" of "+liveStories().length+" live stories"+(state.cat!=="all"?" in "+catLabel(state.cat):"")+(state.region!=="all"?" · "+state.region:(csel?"":" · from all around the world"))+(state.usState!=="all"?" · "+state.usState:"")+(csel?(" · 🌍 only your chosen countries ("+csel.length+") — change them in your profile"):""));
+ var et=document.getElementById("emptyText"); if(et) et.textContent=csel?("Your profile is set to show only stories from "+csel.join(", ")+", and none of those match the filters above. “Show all stories” clears everything, countries included — or change your countries in your profile."):"Try a different word, or clear the filters to see everything again.";
 }
 function renderStates(){
  var seen={}; liveStories().forEach(function(s){var st=storyState(s); if(st) seen[st]=(seen[st]||0)+1});
@@ -1530,7 +1538,7 @@ document.getElementById("regionSelect").addEventListener("change",function(e){st
 document.getElementById("stateSelect").addEventListener("change",function(e){state.usState=e.target.value; render()});
 document.getElementById("langSelect").addEventListener("change",function(e){applyLang(e.target.value)});
 document.getElementById("sortSelect").addEventListener("change",function(e){state.sort=e.target.value; render()});
-document.getElementById("clearBtn").addEventListener("click",function(){state={cat:"all",region:"all",usState:"all",q:"",sort:"featured",liked:state.liked,quoteIdx:state.quoteIdx,lang:state.lang}; document.getElementById("searchInput").value=""; document.getElementById("regionSelect").value="all"; document.getElementById("stateSelect").value="all"; document.getElementById("sortSelect").value="featured"; render()});
+document.getElementById("clearBtn").addEventListener("click",function(){state={cat:"all",region:"all",usState:"all",q:"",sort:"featured",liked:state.liked,quoteIdx:state.quoteIdx,lang:state.lang}; document.getElementById("searchInput").value=""; document.getElementById("regionSelect").value="all"; document.getElementById("stateSelect").value="all"; document.getElementById("sortSelect").value="featured"; if(typeof clearCountrySelection==="function")clearCountrySelection(); render()});
 document.getElementById("shuffleBtn").addEventListener("click",function(){STORIES.sort(function(){return Math.random()-.5}); render()});
 document.getElementById("surpriseBtn").addEventListener("click",function(){var pool=liveStories(); var s=pool[Math.floor(Math.random()*pool.length)]; openStory(s.id)});
 document.querySelectorAll("#worldChips .chip").forEach(function(ch){ch.addEventListener("click",function(){state.region=ch.getAttribute("data-region"); document.getElementById("regionSelect").value=state.region; render(); document.getElementById("stories").scrollIntoView({behavior:"smooth"})})});
@@ -1574,11 +1582,15 @@ document.getElementById("ssCountries").textContent=countries.length;
 })();
 /* ===== Your place — the reader's profile, saved on this device =====
    Chosen by the reader: country, state (USA), county/region, city/town and
-   postcode, the kinds of stories they love, and how they'd like to hear
-   about new ones. It shapes the page — their place and kinds come first,
-   the Community Wall opens on their area — and is stored only in their
-   own browser. Email choices are preferences for when the mailing list
-   launches; they are added to the register-interest email below. */
+   postcode, the kinds of stories they love, the countries they want to see
+   stories from, and how they'd like to hear about new ones. Everyone sees
+   every story by default: their place and kinds only boost the “For you”
+   highlights, never hide anything. The feed narrows only when the reader
+   picks countries in the picker — no pick means all countries — and the
+   Community Wall opens on “Everywhere” unless the reader narrows it
+   themselves. Stored only in their own browser. Email choices are
+   preferences for when the mailing list launches; they are added to the
+   register-interest email below. */
 var US_STATES=["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
 var PROFILE_KEY="gnm-profile-v1";
 function storeGet(){try{var v=window.localStorage.getItem(PROFILE_KEY);return v?JSON.parse(v):null}catch(e){return null}}
@@ -1588,6 +1600,12 @@ var profile=storeGet();
 var FAV_KEY="gnm-favs-v1";
 (function(){try{var v=window.localStorage.getItem(FAV_KEY); if(v){JSON.parse(v).forEach(function(id){if(STORIES.some(function(s){return s.id===+id}))state.liked[+id]=true})}}catch(e){}})();
 function profileActive(){return !!(profile&&(profile.country||profile.city||profile.county||profile.state))}
+function countrySelection(){return (profile&&profile.countries&&profile.countries.length)?profile.countries:null}
+function storyCountries(){var seen={},list=[];STORIES.forEach(function(s){if(!seen[s.country]){seen[s.country]=1;list.push(s.country)}});return list.sort()}
+function selectedCountryPills(){var out=[];document.querySelectorAll("#pfCountries .pref-pill").forEach(function(b){if(b.getAttribute("aria-pressed")==="true")out.push(b.getAttribute("data-country"))});return out}
+function syncCountryNote(){var n=document.getElementById("pfCountriesNote");if(!n)return;var sel=selectedCountryPills();n.textContent=sel.length?("Your feed will show stories from "+sel.length+" of "+storyCountries().length+" countries — remember to save your profile below."):"You're seeing stories from every country."}
+function syncCountryPills(){var sel=(profile&&profile.countries)?profile.countries:[];document.querySelectorAll("#pfCountries .pref-pill").forEach(function(b){b.setAttribute("aria-pressed",sel.indexOf(b.getAttribute("data-country"))>-1?"true":"false")});syncCountryNote()}
+function clearCountrySelection(){if(!profile||!profile.countries||!profile.countries.length)return;profile.countries=[];storeSet(profile);if(typeof cloudSaveProfile==="function")cloudSaveProfile(profile);syncCountryPills()}
 function profileCatsOn(){return !!(profile&&profile.cats&&profile.cats.length&&profile.cats.length<7)}
 function catMatch(s){if(!profileCatsOn())return false;return s.cats.some(function(c){return profile.cats.indexOf(c)>-1})}
 function placeScore(s){
@@ -1613,6 +1631,7 @@ function profileMailLines(){
  var t="";
  if(profileActive())t+="\nMy place: "+profilePlaceShort()+(profile.postcode?(" ("+profile.postcode+")"):"")+".";
  if(profileCatsOn())t+="\nKinds of stories I like: "+profile.cats.map(catLabel).join(", ")+".";
+ if(profile.countries&&profile.countries.length)t+="\nCountries I want to see stories from: "+profile.countries.join(", ")+".";
  if(profile.notify==="daily")t+="\nI'd like the daily email, please.";
  if(profile.notify==="weekly")t+="\nI'd like the weekly roundup email, please.";
  return t;
@@ -1627,7 +1646,7 @@ function renderForYou(){
  var evNear=0;
  if(typeof EVENTS!=="undefined")EVENTS.forEach(function(e){if(e.d>=EDITION_DATE&&((profile.country&&e.area===profile.country)||(profile.city&&e.place.toLowerCase().indexOf(profile.city.toLowerCase())>-1)))evNear++});
  var anyPlace=scored.some(function(x){return x.ps>0});
- document.getElementById("forYouSub").innerHTML=(anyPlace?("Stories from your area first, plus your favourite kinds of story — everything else is still in the full edition below."):"No stories from "+(place||"your area")+" in this edition yet — so here are your favourite kinds of story from around the world. New stories arrive twice a day.")+(evNear?(" · 📌 <a href='#communityWall'>"+evNear+" upcoming event"+(evNear===1?"":"s")+" near you on the Community Wall</a>"):"");
+ document.getElementById("forYouSub").innerHTML=(anyPlace?("Stories from your area first, plus your favourite kinds of story — your place never hides anything: the full edition below still shows "+(countrySelection()?"the countries you picked in your profile":"every story from every country")+"."):"No stories from "+(place||"your area")+" in this edition yet — so here are your favourite kinds of story from around the world. New stories arrive twice a day.")+(evNear?(" · 📌 <a href='#communityWall'>"+evNear+" upcoming event"+(evNear===1?"":"s")+" near you on the Community Wall</a>"):"");
  var list=document.getElementById("forYouList");list.innerHTML="";
  if(!scored.length){list.innerHTML="<div class='loved-row'><span class='loved-emoji' aria-hidden='true'>💛</span><div class='loved-main'><b style='font-family:Lora,serif'>Nothing matches your place or your kinds just yet.</b><div class='meta'><span>New stories arrive twice a day — or browse the whole world in the full edition below.</span></div></div></div>";return}
  scored.forEach(function(x){
@@ -1646,6 +1665,7 @@ function fillProfileForm(){
  document.getElementById("pfPostcode").value=profile.postcode||"";
  document.querySelectorAll("#pfCats .pref-pill").forEach(function(b){var on=!profile.cats||!profile.cats.length||profile.cats.indexOf(b.getAttribute("data-cat"))>-1;b.setAttribute("aria-pressed",on?"true":"false")});
  document.querySelectorAll("input[name='pfNotify']").forEach(function(r){r.checked=(r.value===(profile.notify||"visit"))});
+ syncCountryPills();
  syncStateField();
 }
 function profileStatusMsg(msg){var st=document.getElementById("profileStatus");if(st){st.style.display="block";st.textContent=msg}}
@@ -1656,11 +1676,12 @@ function saveProfile(e){
  var notify="visit";
  document.querySelectorAll("input[name='pfNotify']").forEach(function(r){if(r.checked)notify=r.value});
  var ctryVal=document.getElementById("pfCountry").value;
- profile={country:ctryVal,state:ctryVal==="USA"?document.getElementById("pfState").value:"",county:document.getElementById("pfCounty").value.trim(),city:document.getElementById("pfCity").value.trim(),postcode:document.getElementById("pfPostcode").value.trim(),cats:cats,notify:notify};
+ var countries=selectedCountryPills();
+ profile={country:ctryVal,state:ctryVal==="USA"?document.getElementById("pfState").value:"",county:document.getElementById("pfCounty").value.trim(),city:document.getElementById("pfCity").value.trim(),postcode:document.getElementById("pfPostcode").value.trim(),cats:cats,countries:countries,notify:notify};
  storeSet(profile);
  if(typeof cloudSaveProfile==="function") cloudSaveProfile(profile);
  var place=profilePlaceShort();
- profileStatusMsg("✓ Saved on this device"+(place?(" — Good News Matters is now shaped around "+place):"")+". Stories from your area and your favourite kinds come first, and the Community Wall opens on your area."+((typeof gnmSignedIn==="function"&&gnmSignedIn())?(" "+t("acctSavedCloud")):"")+(notify!=="visit"?(" Email alerts begin when the mailing list launches — register your interest in the signup box below and these choices are added to your message."):""));
+ profileStatusMsg("✓ Saved on this device"+(place?(" — your “For you” highlights now lead with stories near "+place):"")+". "+(countries.length?("Your story feed will show only stories from "+countries.join(", ")+". Change or clear your countries any time to go back to the whole world."):("Your story feed shows stories from all around the world."))+((typeof gnmSignedIn==="function"&&gnmSignedIn())?(" "+t("acctSavedCloud")):"")+(notify!=="visit"?(" Email alerts begin when the mailing list launches — register your interest in the signup box below and these choices are added to your message."):""));
  render();applyProfileWall();
  document.getElementById("stories").scrollIntoView({behavior:"smooth"});
 }
@@ -1669,17 +1690,18 @@ function clearProfile(){
  if(typeof cloudDeleteProfile==="function") cloudDeleteProfile();
  document.getElementById("pfCountry").value="";document.getElementById("pfState").value="";document.getElementById("pfCounty").value="";document.getElementById("pfCity").value="";document.getElementById("pfPostcode").value="";
  document.querySelectorAll("#pfCats .pref-pill").forEach(function(b){b.setAttribute("aria-pressed","true")});
+ document.querySelectorAll("#pfCountries .pref-pill").forEach(function(b){b.setAttribute("aria-pressed","false")});syncCountryNote();
  document.querySelectorAll("input[name='pfNotify']").forEach(function(r){r.checked=(r.value==="visit")});
  syncStateField();
  profileStatusMsg("Your profile has been cleared from this device — you're browsing the whole world again.");
  render();
+ if(typeof renderWall==="function")renderWall();
 }
 function applyProfileWall(){
- if(!profile||!profile.country)return;
- var areas=["England","Scotland","Northern Ireland","Ireland","USA","Canada","Australia","New Zealand","South Africa"];
- if(areas.indexOf(profile.country)===-1)return;
- wallPlace=profile.country;
- var sel=document.getElementById("wallPlace");if(sel)sel.value=wallPlace;
+ /* The Community Wall opens on “Everywhere” for everyone — a reader's home
+    country never narrows it silently. The wall narrows only when the reader
+    picks a place in the wall's own menu, or when their saved country choice
+    in their profile limits the feed; renderWall applies that choice itself. */
  renderWall();
 }
 function initProfile(){
@@ -1698,6 +1720,17 @@ function initProfile(){
    b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});
    pills.appendChild(b);
  });
+ var cp=document.getElementById("pfCountries");
+ if(cp){
+   var counts={}; liveStories().forEach(function(s){counts[s.country]=(counts[s.country]||0)+1});
+   storyCountries().forEach(function(c){
+     var b=document.createElement("button");b.type="button";b.className="pref-pill";b.setAttribute("data-country",c);b.setAttribute("aria-pressed","false");b.textContent=c+" · "+(counts[c]||0);
+     b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");syncCountryNote()});
+     cp.appendChild(b);
+   });
+   var allBtn=document.getElementById("pfCountriesAll");
+   if(allBtn)allBtn.addEventListener("click",function(){document.querySelectorAll("#pfCountries .pref-pill").forEach(function(x){x.setAttribute("aria-pressed","false")});syncCountryNote()});
+ }
  ctry.addEventListener("change",syncStateField);
  fillProfileForm();syncStateField();
  document.getElementById("profileForm").addEventListener("submit",saveProfile);
@@ -1743,9 +1776,10 @@ function renderWall(){
  var grid=document.getElementById("wallGrid"); if(!grid) return;
  var upcoming=EVENTS.filter(function(e){return e.d>=EDITION_DATE}).sort(function(a,b){return a.d.localeCompare(b.d)});
  var past=EVENTS.filter(function(e){return e.d<EDITION_DATE}).sort(function(a,b){return b.d.localeCompare(a.d)});
- var shown=upcoming.filter(function(e){return wallPlace==="all"||e.area===wallPlace});
+ var csel=(typeof countrySelection==="function")?countrySelection():null;
+ var shown=upcoming.filter(function(e){return wallPlace!=="all"?e.area===wallPlace:(!csel||csel.indexOf(e.area)>-1)});
  grid.innerHTML="";
- if(!shown.length){grid.innerHTML="<p style='color:var(--muted)'>No upcoming events in "+wallPlace+" on the wall just now — try “Everywhere”.</p>"}
+ if(!shown.length){grid.innerHTML="<p style='color:var(--muted)'>"+(wallPlace!=="all"?("No upcoming events in "+wallPlace+" on the wall just now — try “Everywhere”."):("No upcoming events in your chosen countries on the wall just now — clear the countries in your profile to see events from everywhere."))+"</p>"}
  shown.forEach(function(e){
    var day=parseInt(e.d.slice(8,10),10), mon=WALL_MONTHS[parseInt(e.d.slice(5,7),10)-1];
    var card=document.createElement("article"); card.className="event-card";
@@ -1757,7 +1791,7 @@ function renderWall(){
    grid.appendChild(card);
  });
  var cnt=document.getElementById("wallCount");
- if(cnt) cnt.textContent=shown.length+" upcoming event"+(shown.length===1?"":"s")+(wallPlace==="all"?" on the wall":" in "+wallPlace)+" · "+EVENTS.length+" notices gathered in total";
+ if(cnt) cnt.textContent=shown.length+" upcoming event"+(shown.length===1?"":"s")+(wallPlace!=="all"?(" in "+wallPlace):(csel?" in your chosen countries":" on the wall"))+" · "+EVENTS.length+" notices gathered in total";
  var pastEl=document.getElementById("wallPast");
  if(pastEl){
    if(past.length){
@@ -1825,7 +1859,7 @@ function renderAuthUI(){
 }
 function cloudSaveProfile(p){
  if(!gnmAuth||!gnmDb||!gnmUser||!p)return;
- var data={country:p.country||"",state:p.state||"",county:p.county||"",city:p.city||"",postcode:p.postcode||"",cats:p.cats||[],notify:p.notify||"visit",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ var data={country:p.country||"",state:p.state||"",county:p.county||"",city:p.city||"",postcode:p.postcode||"",cats:p.cats||[],countries:p.countries||[],notify:p.notify||"visit",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
  gnmDb.collection("profiles").doc(gnmUser.uid).set(data,{merge:true}).catch(function(){});
 }
 function cloudSaveFavs(){
@@ -1847,6 +1881,7 @@ function gnmLoadCloudProfile(user){
    var merged={},fields=["country","state","county","city","postcode","notify"];
    fields.forEach(function(k){merged[k]=(cloud[k]!==undefined&&cloud[k]!==null&&cloud[k]!=="")?cloud[k]:(local?(local[k]||""):"")});
    merged.cats=(cloud.cats&&cloud.cats.length)?cloud.cats:(local?(local.cats||[]):[]);
+   merged.countries=(cloud.countries&&cloud.countries.length)?cloud.countries:(local?(local.countries||[]):[]);
    if(!merged.notify)merged.notify="visit";
    profile=merged;storeSet(merged);
    if(typeof fillProfileForm==="function")fillProfileForm();
