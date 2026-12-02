@@ -478,6 +478,7 @@ button.lang:hover{border-color:var(--teal)}
       </div>
       <p class="form-status" id="authStatusIn" role="status"></p>
     </div>
+    <p class="app-version" style="display:none;color:var(--muted);margin:14px 0 0"></p>
   </section>
 
   <section class="form-panel" id="profile" aria-label="Your place — your Good News Matters profile">
@@ -626,7 +627,7 @@ button.lang:hover{border-color:var(--teal)}
 <footer><div class="wrap"><div class="cols">
   <div><strong style="color:var(--ink);font-family:Lora,serif;font-size:1.2rem">Good News Matters</strong><p>Clean, modern and easy to navigate — just good, funny and heartwarming news. Stories are gathered from reports around the world and linked to their original sources so you can read more. No ads, no paywall, no clutter.</p><p>Snapshot edition: Tuesday 1 December 2026. Stories checked at build time, and refreshed twice a day.</p></div>
   <div><strong style="color:var(--ink)">Explore</strong><p><a href="#stories">Today's stories</a><br><a href="#sotdCard">Story of the Day</a><br><a href="#usaSection">USA — state by state</a><br><a href="#communityWall">Community Wall — events</a><br><a href="#account">Your account — sign up / log in</a><br><a href="#profile">Your place — profile</a><br><a href="#archive">The archive</a><br><a href="#signup">Daily email — coming soon</a><br><a href="#suggest">Suggest a story</a><br><a href="#support" data-i18n="supportLink">Support Good News Matters</a><br><a href="#about">Our promise</a></p></div>
-  <div><strong style="color:var(--ink)">Visit</strong><p>goodnewsmatters.com<br>goodnewsmatters.co.uk<br><br><span id="footLang">73 languages — pick yours in “Your place &amp; profile”</span></p></div>
+  <div><strong style="color:var(--ink)">Visit</strong><p>goodnewsmatters.com<br>goodnewsmatters.co.uk<br><br><span id="footLang">73 languages — pick yours in “Your place &amp; profile”</span></p><p class="app-version" style="display:none;margin:0"></p></div>
 </div></div></footer>
 
 <dialog id="reader"><button class="modal-close" id="closeModal" aria-label="Close story">✕</button><div class="modal-body" id="modalBody"></div></dialog>
@@ -2238,6 +2239,26 @@ gnmCountVisit();
  window.addEventListener("load",sync);
  if(window.ResizeObserver){try{new ResizeObserver(sync).observe(bar)}catch(e){}}
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
+})();
+</script>
+<script>
+/* App version: inside the Android app the shell exposes its version through
+   the GNMNative bridge. Show it in the footer and the account panel when —
+   and only when — the bridge provides one; on the website nothing appears.
+   The version string always comes from the app shell, never from this page. */
+(function(){
+ function showAppVersion(){
+  try{
+   if(!window.GNMNative||typeof window.GNMNative.getAppVersion!=="function")return;
+   var v=window.GNMNative.getAppVersion();
+   if(v===null||v===undefined||String(v).trim()==="")return;
+   var label="App version "+String(v).trim();
+   var els=document.querySelectorAll(".app-version");
+   for(var i=0;i<els.length;i++){els[i].textContent=label;els[i].style.display=""}
+  }catch(e){}
+ }
+ showAppVersion();
+ window.addEventListener("load",showAppVersion);
 })();
 </script>
 </body>
