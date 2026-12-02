@@ -46,12 +46,20 @@ button,select,input[type="search"],input[type="email"],input[type="text"]{min-he
 img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.skip{display:inline-block;margin:10px 20px 0;font-size:.85rem;font-weight:700}
+.skip{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip:focus{position:fixed;top:10px;left:10px;width:auto;height:auto;margin:0;padding:12px 18px;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:var(--surface);color:var(--link);font-size:.9rem;font-weight:700;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.35);z-index:80}
 
-/* top strip */
-.topstrip{background:var(--chrome-bg);color:var(--chrome-ink);font-size:.82rem}
-.topstrip .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap;align-items:center}
+/* sticky header */
+.topstrip{position:sticky;top:0;z-index:40;background:var(--chrome-bg);color:var(--chrome-ink);font-size:.82rem;box-shadow:0 2px 16px rgba(10,15,13,.28)}
+.topstrip .wrap{display:flex;justify-content:space-between;gap:8px 18px;padding-top:7px;padding-bottom:7px;flex-wrap:nowrap;align-items:center}
 .topstrip b{color:var(--sun)}
+.hdr-left{display:flex;align-items:center;gap:16px;min-width:0}
+.hdr-brand{font-family:"Lora",serif;font-weight:700;font-size:1.05rem;letter-spacing:-.01em;white-space:nowrap;line-height:1.1}
+.hdr-brand span{color:#FF8A3D}
+.hdr-date{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hdr-controls{display:flex;gap:8px;align-items:center;flex:none}
+.hdr-lang{display:inline-flex;gap:6px;align-items:center}
+@media(max-width:1120px){.hdr-dose{display:none}}
 .theme-btn{background:transparent;border:1px solid rgba(255,247,230,.45);color:var(--chrome-ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:36px;font-size:.82rem}
 .theme-btn:hover{background:rgba(255,247,230,.14)}
 /* header */
@@ -90,13 +98,14 @@ h1.logo span{color:var(--orange)}
 .sotd-body h2{font-family:"Lora",serif;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;margin:10px 0}
 .sotd-tag{display:inline-block;background:var(--orange-strong);color:#fff;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px}
+.nav{position:sticky;top:var(--hdr-h,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px}
 .nav-inner{display:flex;gap:8px;align-items:center;padding:10px 0;overflow-x:auto;scrollbar-width:none}
 .nav-inner::-webkit-scrollbar{display:none}
 .pill{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
 .pill[aria-pressed="true"]{background:var(--active-bg);color:var(--active-ink);border-color:var(--active-bg)}
 .pill .count{opacity:.65;font-weight:600;font-size:.85em}
 .pill[aria-pressed="true"] .count{opacity:.85}
+main[id],section[id]{scroll-margin-top:calc(var(--hdr-h,52px) + 76px)}
 /* toolbar */
 .toolbar{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;margin:22px 0 6px}
 @media(max-width:700px){.toolbar{grid-template-columns:1fr}}
@@ -328,8 +337,16 @@ button.lang:hover{border-color:var(--teal)}
 /* ===== Mobile polish (Dec 2026 refresh) ===== */
 @media(max-width:700px){
  .wrap{padding:0 14px}
- .topstrip .wrap{justify-content:center;text-align:center;font-size:.78rem}
- .lang-select{max-width:100%}
+ .topstrip{font-size:.8rem}
+ .topstrip .wrap{flex-wrap:wrap;justify-content:flex-start;row-gap:6px;column-gap:8px}
+ .hdr-left,.hdr-controls{display:contents}
+ .hdr-brand{order:1;font-size:.98rem}
+ .hdr-date{order:2;flex:1 1 auto;font-size:.78rem}
+ .hdr-lang{order:3}
+ .hdr-lang .lang-select{max-width:104px;min-height:36px;padding:5px 8px;font-size:.8rem}
+ .topstrip .theme-btn{padding:5px 11px;font-size:.78rem}
+ #themeBtn{order:4}
+ #authBtn{order:5;margin-left:auto}
  header.site{padding:16px 0 4px}
  h1.logo{font-size:2.55rem}
  .tagline{font-size:1.02rem}
@@ -357,12 +374,12 @@ button.lang:hover{border-color:var(--teal)}
  .modal-body{padding:20px 18px 34px}
  footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 }
-@media(max-width:380px){h1.logo{font-size:2.25rem}.stat span{font-size:.74rem}}
+@media(max-width:380px){h1.logo{font-size:2.25rem}.stat span{font-size:.74rem}.hdr-brand{font-size:.92rem}.hdr-lang .lang-select{max-width:92px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#stories" data-i18n="skip">Skip to stories</a>
-<div class="topstrip"><div class="wrap"><span>☀️ <b id="editionDate">Tuesday 1 December 2026</b> &nbsp;·&nbsp; <span data-i18n="dailyDose">Your daily dose of good</span></span><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center"><label style="display:inline-flex;gap:6px;align-items:center"><span aria-hidden="true">🌐</span><span class="sr">Language / Idioma / Langue</span><select class="lang-select" id="langSelect" aria-label="Choose your language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option></select></label><button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">🌙 Dark mode</button><button class="theme-btn" id="authBtn" type="button">👤 Sign in</button></span></div></div>
+<div class="topstrip"><div class="wrap"><div class="hdr-left"><span class="hdr-brand">Good News <span>Matters.</span></span><span class="hdr-date">☀️ <b id="editionDate">Tuesday 1 December 2026</b><span class="hdr-dose"> &nbsp;·&nbsp; <span data-i18n="dailyDose">Your daily dose of good</span></span></span></div><div class="hdr-controls"><label class="hdr-lang"><span aria-hidden="true">🌐</span><span class="sr">Language / Idioma / Langue</span><select class="lang-select" id="langSelect" aria-label="Choose your language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option></select></label><button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">🌙 Dark mode</button><button class="theme-btn" id="authBtn" type="button">👤 Sign in</button></div></div></div>
 
 <header class="site"><div class="wrap">
   <div class="hero-grid">
@@ -2212,6 +2229,22 @@ function gnmCountStoryRead(){
  gnmBumpStats("storyReads");
 }
 gnmCountVisit();
+</script>
+<script>
+/* Sticky header support: publish the header bar's height as --hdr-h so the
+   category nav sticks directly beneath it and anchor jumps land clear of
+   both. Refreshed on resize, load, font load and any size change of the bar
+   itself (e.g. the Sign in button gaining a signed-in name). */
+(function(){
+ var bar=document.querySelector(".topstrip");
+ if(!bar)return;
+ function sync(){document.documentElement.style.setProperty("--hdr-h",bar.offsetHeight+"px")}
+ sync();
+ window.addEventListener("resize",sync);
+ window.addEventListener("load",sync);
+ if(window.ResizeObserver){try{new ResizeObserver(sync).observe(bar)}catch(e){}}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
+})();
 </script>
 </body>
 </html>
