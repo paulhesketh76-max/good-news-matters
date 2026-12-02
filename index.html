@@ -50,7 +50,7 @@ img{max-width:100%;display:block}
 .skip:focus{position:fixed;top:10px;left:10px;width:auto;height:auto;margin:0;padding:12px 18px;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:var(--surface);color:var(--link);font-size:.9rem;font-weight:700;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.35);z-index:80}
 
 /* sticky header */
-.topstrip{position:sticky;top:0;z-index:40;background:var(--chrome-bg);color:var(--chrome-ink);font-size:.82rem;box-shadow:0 2px 16px rgba(10,15,13,.28)}
+.topstrip{position:sticky;top:0;z-index:40;background:var(--chrome-bg);color:var(--chrome-ink);font-size:.82rem;box-shadow:0 2px 16px rgba(10,15,13,.28);padding-top:calc(env(safe-area-inset-top,0px) + 6px)}
 .topstrip .wrap{display:flex;justify-content:space-between;gap:8px 18px;padding-top:7px;padding-bottom:7px;flex-wrap:nowrap;align-items:center}
 .topstrip b{color:var(--sun)}
 .hdr-left{display:flex;align-items:center;gap:16px;min-width:0}
