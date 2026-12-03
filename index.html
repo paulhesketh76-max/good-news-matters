@@ -324,6 +324,17 @@ button.lang:hover{border-color:var(--teal)}
 .pref-pills{display:flex;flex-wrap:wrap;gap:8px}
 .pref-pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
 .pref-pill[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+#pfCountries{display:flex;flex-direction:column;gap:8px}
+.country-group{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.country-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;padding:12px 16px;min-height:48px;cursor:pointer;font-weight:700;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.country-group summary::-webkit-details-marker{display:none}
+.country-group summary:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.country-group .cg-left{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.country-group .cg-meta{color:var(--muted);font-weight:600;font-size:.88rem}
+.country-group .cg-chev{color:var(--teal);font-size:.85rem;line-height:1;flex:none;transition:transform .2s ease}
+.country-group[open] .cg-chev{transform:rotate(180deg)}
+.country-group .pref-pills{padding:2px 12px 14px}
+@media (prefers-reduced-motion:reduce){.country-group .cg-chev{transition:none}}
 .notify-opts{display:flex;flex-direction:column;gap:8px}
 .notify-opt{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
 .notify-opt input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--teal)}
@@ -494,8 +505,8 @@ button.lang:hover{border-color:var(--teal)}
         <div class="field"><label for="pfPostcode" data-i18n="pfPostcode">Postcode / ZIP</label><input type="text" id="pfPostcode" autocomplete="postal-code" placeholder="e.g. BN11 1AA or 73301"></div>
       </div>
       <div class="field" style="margin-top:16px"><span style="font-weight:700;font-size:.9rem" id="pfCountriesLabel">Countries you'd like to see stories from</span>
-        <p style="color:var(--muted);font-size:.9rem;margin:6px 0 0">By default you see stories from <b>all countries</b> — nothing is hidden. Tap one or more countries to see only those in the story feed, and tap “All countries” at any time to go back to seeing everything. The numbers are the stories in this edition from each country.</p>
-        <div class="pref-pills" id="pfCountries" role="group" aria-labelledby="pfCountriesLabel" style="margin-top:8px"></div>
+        <p style="color:var(--muted);font-size:.9rem;margin:6px 0 0">By default you see stories from <b>all countries</b> — nothing is hidden. The countries are grouped by region: tap a region to open it, then tap one or more countries to see only those in your feed. Tap “All countries” below at any time to go back to seeing everything.</p>
+        <div id="pfCountries" role="group" aria-labelledby="pfCountriesLabel" style="margin-top:8px"></div>
         <p style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn btn-ghost" type="button" id="pfCountriesAll">🌍 All countries — show everything</button><span id="pfCountriesNote" role="status" style="color:var(--muted);font-size:.9rem">You're seeing stories from every country.</span></p>
       </div>
       <div class="field" style="margin-top:16px"><span style="font-weight:700;font-size:.9rem" id="pfCatsLabel" data-i18n="pfKinds">Kinds of stories you'd like more of</span><div class="pref-pills" id="pfCats" role="group" aria-labelledby="pfCatsLabel" style="margin-top:6px"></div></div>
@@ -1965,7 +1976,7 @@ function countrySelection(){return (profile&&profile.countries&&profile.countrie
 function storyCountries(){var seen={},list=[];STORIES.forEach(function(s){if(!seen[s.country]){seen[s.country]=1;list.push(s.country)}});return list.sort()}
 function selectedCountryPills(){var out=[];document.querySelectorAll("#pfCountries .pref-pill").forEach(function(b){if(b.getAttribute("aria-pressed")==="true")out.push(b.getAttribute("data-country"))});return out}
 function syncCountryNote(){var n=document.getElementById("pfCountriesNote");if(!n)return;var sel=selectedCountryPills();n.textContent=sel.length?("Your feed will show stories from "+sel.length+" of "+storyCountries().length+" countries — remember to save your profile below."):"You're seeing stories from every country."}
-function syncCountryPills(){var sel=(profile&&profile.countries)?profile.countries:[];document.querySelectorAll("#pfCountries .pref-pill").forEach(function(b){b.setAttribute("aria-pressed",sel.indexOf(b.getAttribute("data-country"))>-1?"true":"false")});syncCountryNote()}
+function syncCountryPills(){var sel=(profile&&profile.countries)?profile.countries:[];document.querySelectorAll("#pfCountries .pref-pill").forEach(function(b){b.setAttribute("aria-pressed",sel.indexOf(b.getAttribute("data-country"))>-1?"true":"false")});document.querySelectorAll("#pfCountries details.country-group").forEach(function(d){if(d.querySelector('.pref-pill[aria-pressed="true"]'))d.open=true});syncCountryNote()}
 function clearCountrySelection(){if(!profile||!profile.countries||!profile.countries.length)return;profile.countries=[];storeSet(profile);if(typeof cloudSaveProfile==="function")cloudSaveProfile(profile);syncCountryPills()}
 function profileCatsOn(){return !!(profile&&profile.cats&&profile.cats.length&&profile.cats.length<7)}
 function catMatch(s){if(!profileCatsOn())return false;return s.cats.some(function(c){return profile.cats.indexOf(c)>-1})}
@@ -2085,10 +2096,30 @@ function initProfile(){
  var cp=document.getElementById("pfCountries");
  if(cp){
    var counts={}; liveStories().forEach(function(s){counts[s.country]=(counts[s.country]||0)+1});
-   storyCountries().forEach(function(c){
-     var b=document.createElement("button");b.type="button";b.className="pref-pill";b.setAttribute("data-country",c);b.setAttribute("aria-pressed","false");b.textContent=c+" · "+(counts[c]||0);
-     b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");syncCountryNote()});
-     cp.appendChild(b);
+   var regionOf={}; STORIES.forEach(function(s){if(s.country&&s.region&&!regionOf[s.country])regionOf[s.country]=s.region});
+   var REGION_ORDER=["Europe","North America","South America","Caribbean","Africa","Asia & Pacific","Middle East"];
+   var byRegion={};
+   storyCountries().forEach(function(c){var r=regionOf[c]||"Other";(byRegion[r]=byRegion[r]||[]).push(c)});
+   var regionNames=REGION_ORDER.filter(function(r){return byRegion[r]&&byRegion[r].length});
+   Object.keys(byRegion).forEach(function(r){if(regionNames.indexOf(r)<0)regionNames.push(r)});
+   regionNames.forEach(function(r){
+     var list=byRegion[r];
+     var total=0; list.forEach(function(c){total+=counts[c]||0});
+     var det=document.createElement("details");det.className="country-group";
+     var sum=document.createElement("summary");
+     var left=document.createElement("span");left.className="cg-left";
+     var nm=document.createElement("span");nm.textContent=r;
+     var meta=document.createElement("span");meta.className="cg-meta";meta.textContent=list.length+(list.length===1?" country":" countries")+" · "+total+(total===1?" story":" stories");
+     left.appendChild(nm);left.appendChild(meta);
+     var chev=document.createElement("span");chev.className="cg-chev";chev.setAttribute("aria-hidden","true");chev.textContent="▾";
+     sum.appendChild(left);sum.appendChild(chev);
+     var wrap=document.createElement("div");wrap.className="pref-pills";
+     list.forEach(function(c){
+       var b=document.createElement("button");b.type="button";b.className="pref-pill";b.setAttribute("data-country",c);b.setAttribute("aria-pressed","false");b.textContent=c+" · "+(counts[c]||0);
+       b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");syncCountryNote()});
+       wrap.appendChild(b);
+     });
+     det.appendChild(sum);det.appendChild(wrap);cp.appendChild(det);
    });
    var allBtn=document.getElementById("pfCountriesAll");
    if(allBtn)allBtn.addEventListener("click",function(){document.querySelectorAll("#pfCountries .pref-pill").forEach(function(x){x.setAttribute("aria-pressed","false")});syncCountryNote()});
