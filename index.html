@@ -386,10 +386,12 @@ button.lang:hover{border-color:var(--teal)}
    ResizeObserver in the header script, so the sticky category nav follows. */
 @media (orientation:landscape) and (max-height:600px){
  .topstrip{padding-top:calc(env(safe-area-inset-top,0px) + 2px)}
- .topstrip .wrap{flex-wrap:nowrap;padding-top:4px;padding-bottom:4px;gap:6px 12px}
- .hdr-brand{font-size:.95rem}
+ .topstrip .wrap{flex-wrap:nowrap;padding-top:4px;padding-bottom:4px;gap:6px 10px}
+ .hdr-left{gap:10px}
+ .hdr-brand{font-size:.92rem}
  .hdr-date{font-size:.78rem}
- .hdr-controls .theme-btn{min-height:34px;padding:4px 11px;font-size:.78rem;max-width:36vw;overflow:hidden;text-overflow:ellipsis}
+ .hdr-controls{gap:6px}
+ .hdr-controls .theme-btn{min-height:34px;padding:3px 9px;font-size:.78rem}
  header.site{padding:10px 0 4px}
  .kicker{font-size:.75rem;padding:4px 10px}
  h1.logo{font-size:2.15rem;margin:8px 0 6px}
@@ -1982,6 +1984,17 @@ function catLabelI18n(id){var idx=CATEGORIES.findIndex(function(x){return x.id==
 function buildLangSelect(){var sel=document.getElementById("langSelect"); if(!sel) return; sel.innerHTML=""; var groups={},order=[]; LANGS.forEach(function(L){var g=L.g||"Other"; if(!groups[g]){groups[g]=[]; order.push(g)} groups[g].push(L)}); order.forEach(function(g){var og=document.createElement("optgroup"); og.label=g; groups[g].forEach(function(L){var o=document.createElement("option"); o.value=L.code; o.textContent=L.name; o.lang=L.code; og.appendChild(o)}); sel.appendChild(og)}); sel.value=state.lang;}
 function buildLangPanel(){var el=document.getElementById("langPanelList"); if(!el) return; el.innerHTML=""; LANGS.forEach(function(L){var b=document.createElement("button"); b.type="button"; b.className="lang"+(L.code===state.lang?" now":""); b.textContent=L.name; b.lang=L.code; b.setAttribute("aria-pressed",L.code===state.lang?"true":"false"); b.addEventListener("click",function(){applyLang(L.code)}); el.appendChild(b)}); var fl=document.getElementById("footLang"); if(fl) fl.textContent=t("langsCount").replace("{n}",LANGS.length);}
 function detectLang(){try{var saved=window.localStorage.getItem("gnm-lang-v1"); if(saved&&I18N[saved]) return saved}catch(e){} var nav=(navigator.language||"en").toLowerCase(); if(I18N[nav]) return nav; if(nav.indexOf("zh-tw")===0||nav.indexOf("zh-hk")===0||nav.indexOf("zh-mo")===0||nav.indexOf("zh-hant")===0) return "zh-tw"; var base=nav.split("-")[0]; if(base==="zh") return "zh"; if(base==="nb"||base==="nn") return "no"; if(I18N[base]) return base; return "en"}
+var LANDSCAPE_MQ=window.matchMedia("(orientation:landscape) and (max-height:600px)");
+function renderEditionDate(){
+ var ed=document.getElementById("editionDate"); if(!ed) return;
+ try{
+  var opts=LANDSCAPE_MQ.matches?{weekday:"short",day:"numeric",month:"short"}:{weekday:"long",day:"numeric",month:"long",year:"numeric"};
+  ed.textContent=new Intl.DateTimeFormat(state.lang,opts).format(new Date(EDITION_DATE+"T12:00:00"));
+ }catch(e){}
+}
+window.addEventListener("resize",renderEditionDate);
+window.addEventListener("orientationchange",renderEditionDate);
+if(LANDSCAPE_MQ.addEventListener) LANDSCAPE_MQ.addEventListener("change",renderEditionDate);
 function applyLang(lang,skipRender){
  if(!I18N[lang]) lang="en";
  state.lang=lang;
@@ -1992,7 +2005,7 @@ function applyLang(lang,skipRender){
  document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n"); if(d[k]) el.textContent=d[k]; else if(I18N.en[k]) el.textContent=I18N.en[k]});
  var si=document.getElementById("searchInput"); if(si) si.placeholder=t("searchPh");
  var ln=document.getElementById("langNote"); if(ln) ln.textContent=t("note");
- var ed=document.getElementById("editionDate"); if(ed){try{ed.textContent=new Intl.DateTimeFormat(lang,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(EDITION_DATE+"T12:00:00"))}catch(e){}}
+ renderEditionDate();
  var sel=document.getElementById("langSelect"); if(sel) sel.value=lang;
  var so=document.getElementById("sortSelect"); if(so&&so.options.length>=4){so.options[0].textContent=t("sortFeatured"); so.options[1].textContent=t("sortNew"); so.options[2].textContent=t("sortAZ"); so.options[3].textContent=t("sortPlace");}
  var rs=document.getElementById("regionSelect"); if(rs&&rs.options.length) rs.options[0].textContent=t("regAll");
